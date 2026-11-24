@@ -80,7 +80,7 @@ function renderCertificate(certificate) {
     if (qrContainer && window.QRCode){
         qrContainer.innerHTML = "";
         const certificateUrl = new URL(
-            `certificate.html?id=${encodeURIComponent(certificate.id)}`,
+            `verify.html?id=${encodeURIComponent(certificate.id)}`,
             window.location.href
         ).href;
 
