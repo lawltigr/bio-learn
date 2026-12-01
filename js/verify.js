@@ -1,7 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 const certificateId = params.get("id");
 const verifyForm = document.getElementById("verifyForm");
-const certificateInput = document.getElementById("certificateInput");
+const certificateInput = document.getElementById("certificateId");
 const resultSection = document.getElementById("verificationResult");
 const resultIcon = document.getElementById("resultIcon");
 const resultTitle = document.getElementById("resultTitle");
@@ -30,19 +30,27 @@ function verifyCertificate(id){
 }
 
 function showNotFound(){
+    resultSection.hidden = false;
     resultSection.className = "verification-result not-found";
-    resultIcon.textContent = "❎";
+    resultIcon.textContent = "❌";
     resultTitle.textContent = "Certificate Not Found";
     resultMessage.textContent = "no matching certificate was found in this browser's local data";
-    certificateDetails.hidden = true;
+    certificateDetails.style.display = "none";
+    document.getElementById("verifiedStudent").textContent = "";
+    document.getElementById("verifiedExam").textContent = "";
+    document.getElementById("verifiedScore").textContent = "";
+    document.getElementById("verifiedGrade").textContent = "";
+    document.getElementById("verifiedDate").textContent = "";
+    document.getElementById("verifiedNumber").textContent = "";
 }
 
 function showCertificate(certificate){
+    resultSection.hidden = false;
     resultSection.className = "verification-result found";
     resultIcon.textContent = "✅";
     resultTitle.textContent = "Certificate Found";
-    resultMessage.textContent = "This certificate exists in current browser's local records. Its aauthenticity has not been independently verified.";
-    certificateDetails.hidden = false;
+    resultMessage.textContent = "This certificate exists in current browser's local records. Its authenticity has not been independently verified.";
+    certificateDetails.style.display = "block";
     document.getElementById("verifiedStudent").textContent = certificate.student || "-";
     document.getElementById("verifiedExam").textContent = certificate.exam || "-";
     document.getElementById("verifiedScore").textContent = `${certificate.score}/${certificate.total} (${certificate.percent}%)`;

@@ -91,12 +91,62 @@ body{
     display: none;
 }
 .result-icon{
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 65px;
     height: 65px;
-    margin: 0 auto 18px;
+    margin: 0 auto 20px;
     border-radius: 50%;
     font-size: 30px;
     font-weight: 700;
+}
+
+.verification-result.found .result-icon{
+    background-color: #eaf8ef;
+    color: #198754;
+}
+.verification-result.not-found .result-icon{
+    background-color: #fff0f0;
+    color: #dc3545;
+}
+.verification-result h2{
+    margin-bottom: 12px;
+    font-size: 64px;
+    color: #1f2937;
+}
+.verification-result p{
+    max-width: 480px;
+    margin: 0 auto;
+    color: #7b8794;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.certificate-details{
+    margin-top: 30px;
+    border-top: 1px solid #edf0f4;
+}
+.detail-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 5px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+}
+
+.detail-row span{
+    color: #7b8794;
+    font-size: 14px;
+}
+.detail-row strong{
+    color: #1f2937;
+    font-size: 14px;
+    text-align: right;
+}
+
+.verification-result[hidden], .certificate-details[hidden]{
+    display: none !important;
 }
