@@ -5,7 +5,7 @@ const dbPath = path.join(
     __dirname,
     "../data/biolearn.db"
 );
-fs.mkdirsync(path.dirname(dbPath), {
+fs.mkdirSync(path.dirname(dbPath), {
     recursive: true
 });
 const db = new Database(dbPath);
@@ -18,3 +18,8 @@ const schema = fs.readFileSync(
     schemaPath,
     "utf8"
 );
+
+db.exec(schema);
+console.log("SQLite database connected");
+
+module.exports = db;

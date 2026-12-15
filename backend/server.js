@@ -1,4 +1,5 @@
 const express = require("express");
+const db = require("./database/db");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -13,6 +14,18 @@ app.get("/api/health", (req, res) => {
         status: "success",
         message: "BioLearn API is working",
         timestamp: new Date().toISOString()
+    });
+});
+
+app.get("/api/database", (req, res) => {
+    const tables = db.prepare(`
+    SELECt name
+    FROM sqlite_master
+    WHERE type = 'table' 
+    `).all();
+    res.json({
+        status: "connected",
+        tables: tables
     });
 });
 
