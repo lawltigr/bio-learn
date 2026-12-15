@@ -1,11 +1,13 @@
 const express = require("express");
 const db = require("./database/db");
 const cors = require("cors");
+const studentRoutes = require("./routes/students");
 require("dotenv").config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use("/api/students", studentRoutes);
 app.get("/", (req, res) => {
     res.send("BioLearn Backend is running!");
 });
