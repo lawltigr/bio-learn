@@ -39,4 +39,9 @@ router.post("/", (req, res) => {
     res.status(201).json(studnet);
     
 })
+router.get("/", (req, res) => {
+    const students = db.prepare(`
+    SELECT * FROM students`).all();
+    res.json(students);
+});
 module.exports = router;
